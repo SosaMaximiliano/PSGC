@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ConsoleApp1/ConsoleApp1.csproj" Id="99b6ba9a-006e-4ea5-ae71-802d0ec53023" />
+  <Project Path="SistemaGestionComercial/SistemaGestionComercial.csproj" />
+  <Project Path="TestSistemaGestionComercio/TestSistemaGestionComercial.csproj" Id="7522d912-f209-45dd-b0db-d6d261b92586" />
+</Solution>

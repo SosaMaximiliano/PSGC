@@ -1,0 +1,171 @@
+@startuml
+class Program {
+}
+class TestCatalogo {
+    + CargarProductosACatalogoCorrectamente() : void
+    + ValidarSiProductoExisteEnCatalogo() : void
+    + ObtenerProductoPorNombre() : void
+}
+class TestsProducto {
+    + AumentarStockCorrectamente() : void
+    + DisminuirStockCorrectamente() : void
+    + LanzarArgumentExceptionPorStockInsuficiente() : void
+}
+class Auxiliar <<static>> {
+    + {static} IdNum : int <<get>> <<set>>
+    + {static} GenerarId() : string
+}
+class Caja {
+}
+class "List`1"<T> {
+}
+Caja o-> "ventas<Venta>" "List`1"
+class CatalogoClientes <<static>> {
+    + {static} ObtenerCliente(dniCliente:int) : Cliente?
+    + {static} DniExiste(dniCliente:int) : bool
+}
+class CatalogoProductos {
+    + CatalogoProductos()
+    + MostrarCatalogo() : void
+    + AgregarProducto(producto:Producto) : void
+    + ProductoExiste(producto:Producto) : bool
+    + ObtenerProducto(nombre:string) : Producto?
+}
+class "List`1"<T> {
+}
+CatalogoProductos --> "Productos<Producto>" "List`1"
+class CatalogoSuscripciones <<static>> {
+    + {static} ObtenerSuscripcion(dniCliente:int) : Suscripcion?
+    + {static} EliminarSuscripcion(dniCliente:int) : void
+}
+class Cliente {
+    + Id : string <<get>>
+    + Nombre : string <<get>>
+    + Apellido : string <<get>>
+    + Dni : int <<get>>
+    + Domicilio : string? <<get>>
+    + EstaActivo : bool <<get>>
+    + Cliente(nombre:string, apellido:string, dni:int, domicilio:string?)
+    + <<override>> Equals(obj:object?) : bool
+    + <<override>> GetHashCode() : int
+    + <<override>> ToString() : string
+}
+class ItemVenta {
+    + Cantidad : long
+    + ItemVenta(item:Comercializable, cantidad:long)
+}
+ItemVenta --> "Item" Comercializable
+class Membresia {
+    + Id : string <<get>>
+    + Nombre : string <<get>>
+    + Precio : decimal <<get>>
+    + Cantidad : long <<get>>
+    + Descripcion : string? <<get>>
+    + Membresia(nombre:string, tipo:EMembresia, fechaAlta:DateTime, precio:decimal, descripcion:string?)
+}
+Comercializable <|-- Membresia
+Membresia --> "Tipo" EMembresia
+class Producto {
+    + Id : string <<get>>
+    + Codigo : string? <<get>>
+    + Nombre : string <<get>>
+    + Precio : decimal <<get>>
+    + Costo : decimal <<get>>
+    + Cantidad : long <<get>>
+    + Descripcion : string? <<get>>
+    + Producto(codigo:string?, nombre:string, precio:decimal, costo:decimal, stock:long, categoria:EProductoCategoria, descripcion:string?)
+    + AumentarStock(cantidad:long) : void
+    + DisminuirStock(cantidad:long) : void
+    + <<override>> ToString() : string
+    + <<override>> Equals(obj:object?) : bool
+    + <<override>> GetHashCode() : int
+}
+Comercializable <|-- Producto
+Producto --> "Categoria" EProductoCategoria
+class Servicio {
+    + Id : string <<get>>
+    + Nombre : string? <<get>>
+    + Precio : decimal <<get>>
+    + Descripcion : string? <<get>>
+    + RequiereTurno : bool <<get>>
+    + Servicio(nombre:string?, precio:decimal, descripcion:string?, especialidad:EServicioEspecialidad, requiereTurno:bool)
+}
+Comercializable <|-- Servicio
+Servicio --> "Especialidad" EServicioEspecialidad
+class Suscripcion {
+    + Suscripcion(fechaAlta:DateTime, membresia:Membresia, cliente:Cliente)
+    + VerificarSuscripcion() : void
+    + SuspenderSuscripcion() : void
+    + ActivarSuscripcion() : void
+}
+Suscripcion --> "FechaAlta" DateTime
+Suscripcion --> "FechaVencimiento" DateTime
+Suscripcion --> "Membresia" Membresia
+Suscripcion --> "Cliente" Cliente
+Suscripcion --> "Estado" ESuscripcionEstado
+class Turno {
+    + Profesional : string <<get>>
+    + Descripcion : string? <<get>>
+    + Turno(fechaTurno:DateTime, horaTurno:DateTime, duracion:TimeSpan?, paciente:Cliente, profesional:string, descripcion:string?)
+}
+Turno --> "FechaTurno" DateTime
+Turno --> "HoraTurno" DateTime
+Turno --> "Duracion" TimeSpan
+Turno --> "Paciente" Cliente
+class Venta {
+    + Id : string <<get>>
+    + Cantidad : long <<get>>
+    + Subtotal : decimal <<get>>
+    + PrecioFinal : decimal <<get>>
+    + Impuestos : decimal <<get>>
+    + EstaPagado : bool <<get>>
+    + Venta(cliente:Cliente?, items:List<ItemVenta>, fechaVenta:DateTime, formaDePago:EFormaDePago, impuestos:decimal)
+    + <<override>> ToString() : string
+}
+class "List`1"<T> {
+}
+Venta --> "Cliente" Cliente
+Venta --> "Items<ItemVenta>" "List`1"
+Venta --> "FechaVenta" DateTime
+Venta --> "FormaDePago" EFormaDePago
+enum EFormaDePago {
+    Efectivo,
+    Debito,
+    Credito,
+    Transferencia,
+    Otro,
+}
+enum EMembresia {
+    Diaria,
+    Mensual,
+    Anual,
+    Otro,
+}
+enum EProductoCategoria {
+    Bebidas,
+    Limpieza,
+    Almacen,
+    Otros,
+}
+enum EServicioEspecialidad {
+    Servicio1,
+    Servicio2,
+    Servicio3,
+    Servicio4,
+    Servicio5,
+    Otro,
+}
+enum ESuscripcionEstado {
+    Activa,
+    Vencida,
+    Suspendida,
+}
+abstract class Catalogo {
+}
+abstract class Comercializable {
+    + Id : string <<get>> <<protected set>>
+    + Nombre : string <<get>> <<protected set>>
+    + Descripcion : string? <<get>> <<protected set>>
+    + Precio : decimal <<get>> <<protected set>>
+}
+@enduml

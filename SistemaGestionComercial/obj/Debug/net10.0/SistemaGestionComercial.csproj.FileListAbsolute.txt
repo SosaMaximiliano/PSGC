@@ -1,0 +1,11 @@
+C:\Users\Max\source\repos\PSGC\SistemaGestionComercial\bin\Debug\net10.0\SistemaGestionComercial.deps.json
+C:\Users\Max\source\repos\PSGC\SistemaGestionComercial\bin\Debug\net10.0\SistemaGestionComercial.dll
+C:\Users\Max\source\repos\PSGC\SistemaGestionComercial\bin\Debug\net10.0\SistemaGestionComercial.pdb
+C:\Users\Max\source\repos\PSGC\SistemaGestionComercial\obj\Debug\net10.0\SistemaGestionComercial.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Max\source\repos\PSGC\SistemaGestionComercial\obj\Debug\net10.0\SistemaGestionComercial.AssemblyInfoInputs.cache
+C:\Users\Max\source\repos\PSGC\SistemaGestionComercial\obj\Debug\net10.0\SistemaGestionComercial.AssemblyInfo.cs
+C:\Users\Max\source\repos\PSGC\SistemaGestionComercial\obj\Debug\net10.0\SistemaGestionComercial.csproj.CoreCompileInputs.cache
+C:\Users\Max\source\repos\PSGC\SistemaGestionComercial\obj\Debug\net10.0\SistemaGestionComercial.dll
+C:\Users\Max\source\repos\PSGC\SistemaGestionComercial\obj\Debug\net10.0\refint\SistemaGestionComercial.dll
+C:\Users\Max\source\repos\PSGC\SistemaGestionComercial\obj\Debug\net10.0\SistemaGestionComercial.pdb
+C:\Users\Max\source\repos\PSGC\SistemaGestionComercial\obj\Debug\net10.0\ref\SistemaGestionComercial.dll
